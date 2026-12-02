@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please read [the issue policy](https://github.com/ciscoriordan/kindling/blob/main/.github/issue-policy.md)
+        Please read [the issue policy](https://github.com/open-greek/kindling/blob/main/.github/issue-policy.md)
         first. It says what gets an issue and when one gets closed. Search open
         and closed issues before filing; several questions here have already
         been settled with device evidence.

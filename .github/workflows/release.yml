@@ -192,7 +192,7 @@ jobs:
           # crates.io rejects requests without a User-Agent (HTTP 403), which
           # made this check never return 200, so the skip below never fired and
           # cargo publish ran on an already-published version and failed the job.
-          status=$(curl -sS -A "kindling-release (https://github.com/ciscoriordan/kindling)" \
+          status=$(curl -sS -A "kindling-release (https://github.com/open-greek/kindling)" \
             -o /dev/null -w '%{http_code}' "https://crates.io/api/v1/crates/kindling-mobi/$TAG_VERSION")
           if [ "$status" = "200" ]; then
             echo "kindling-mobi $TAG_VERSION already on crates.io - skipping publish"
