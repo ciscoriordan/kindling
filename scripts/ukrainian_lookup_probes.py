@@ -63,9 +63,9 @@ Sources are included. Rebuild from the repository with:
 cargo build --bin kindling-cli
 python3 scripts/ukrainian_lookup_probes.py
 
-Tracking: https://github.com/ciscoriordan/kindling/issues/71
-          https://github.com/ciscoriordan/kindling/issues/72
-          https://github.com/ciscoriordan/kindling/issues/74
+Tracking: https://github.com/open-greek/kindling/issues/71
+          https://github.com/open-greek/kindling/issues/72
+          https://github.com/open-greek/kindling/issues/74
 ''', encoding="utf-8")
     archive = output / "ukrainian-lookup-probes.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:

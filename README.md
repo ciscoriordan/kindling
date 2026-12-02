@@ -1,6 +1,6 @@
 # Kindling
 
-<img width="100%" alt="Kindling. The missing Kindle toolkit. Dictionaries, books, comics." src="https://raw.githubusercontent.com/ciscoriordan/kindling/main/images/kindling_social.jpg">
+<img width="100%" alt="Kindling. The missing Kindle toolkit. Dictionaries, books, comics." src="https://raw.githubusercontent.com/open-greek/kindling/main/images/kindling_social.jpg">
 
 The missing Kindle toolkit. Dictionaries, books, and comics. Single static Rust binary, no dependencies, cross-platform.
 
@@ -14,11 +14,13 @@ Kindling also publishes dictionaries to StarDict (`kindling stardict`), producin
 
 Kindling was built by reverse-engineering Amazon's undocumented MOBI format, with help from the [MobileRead wiki](https://wiki.mobileread.com/wiki/MOBI).
 
-Pre-built binaries for Mac (Apple Silicon, Intel), Linux (x86_64), and Windows (x86_64): [Releases](https://github.com/ciscoriordan/kindling/releases)
+Kindling is part of [Open Greek](https://opengreek.org/).
+
+Pre-built binaries for Mac (Apple Silicon, Intel), Linux (x86_64), and Windows (x86_64): [Releases](https://github.com/open-greek/kindling/releases)
 
 <p align="center">
-  <img width="400" alt="Greek dictionary lookup on Kindle" src="https://raw.githubusercontent.com/ciscoriordan/kindling/main/images/kindle_test.jpg">
-  <img width="400" alt="Pepper & Carrot comic on Kindle" src="https://raw.githubusercontent.com/ciscoriordan/kindling/main/images/kindle_comic_test.jpg">
+  <img width="400" alt="Greek dictionary lookup on Kindle" src="https://raw.githubusercontent.com/open-greek/kindling/main/images/kindle_test.jpg">
+  <img width="400" alt="Pepper & Carrot comic on Kindle" src="https://raw.githubusercontent.com/open-greek/kindling/main/images/kindle_comic_test.jpg">
 </p>
 
 ## Features
@@ -43,7 +45,7 @@ Pre-built binaries for Mac (Apple Silicon, Intel), Linux (x86_64), and Windows (
 
 ## Installation
 
-Download the latest release for your platform from [Releases](https://github.com/ciscoriordan/kindling/releases):
+Download the latest release for your platform from [Releases](https://github.com/open-greek/kindling/releases):
 
 - **Mac Apple Silicon** - `kindling-cli-mac-apple-silicon`
 - **Mac Intel** - `kindling-cli-mac-intel`
@@ -440,7 +442,7 @@ kindling-cli comic input.cbz --no-self-check       # skip the self-check for com
 kindling-cli input.epub --no-self-check            # also works in kindlegen compat mode
 ```
 
-A self-check warning indicates a likely kindling bug; please [open an issue](https://github.com/ciscoriordan/kindling/issues) with the failing OPF/EPUB if you hit one.
+A self-check warning indicates a likely kindling bug; please [open an issue](https://github.com/open-greek/kindling/issues) with the failing OPF/EPUB if you hit one.
 
 ### Kindlegen compatibility
 
@@ -877,12 +879,12 @@ Thanks to the ebook-tooling community whose public documentation and reverse-eng
 
 ## Related projects
 
-- [Lemma](https://github.com/ciscoriordan/lemma) - Greek-English Kindle dictionary built with Kindling
+- [Lemma](https://github.com/open-greek/lemma) - Greek-English Kindle dictionary built with Kindling
 - [Greenfield New Testament Greek-English Lexicon](https://github.com/open-greek/greenfield-nt-lexicon) - Public-domain Greek-English dictionary published as EPUB, Kindle MOBI, and StarDict with Kindling
 
 ## Reporting bugs
 
-The [issue tracker](https://github.com/ciscoriordan/kindling/issues) is the list of what is currently wrong with kindling and what is planned. [`.github/issue-policy.md`](.github/issue-policy.md) says what gets an issue, what the labels mean, and when one gets closed. The short version: a file that reproduces the problem is worth more than a description of it, and an issue closes when the behavior is confirmed fixed on a real device, not when the code lands.
+The [issue tracker](https://github.com/open-greek/kindling/issues) is the list of what is currently wrong with kindling and what is planned. [`.github/issue-policy.md`](.github/issue-policy.md) says what gets an issue, what the labels mean, and when one gets closed. The short version: a file that reproduces the problem is worth more than a description of it, and an issue closes when the behavior is confirmed fixed on a real device, not when the code lands.
 
 Include the kindling version, the device and firmware if it is a device behavior, and whether the same thing happens with kindlegen or calibre output.
 
@@ -893,12 +895,12 @@ AI-assisted contributions are welcome: issues, investigations, and pull requests
 ## Stargazers over time
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ciscoriordan/kindling/star-history/star-history-dark.svg">
-  <img alt="Star history chart for ciscoriordan/kindling" src="https://raw.githubusercontent.com/ciscoriordan/kindling/star-history/star-history-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/open-greek/kindling/star-history/star-history-dark.svg">
+  <img alt="Star history chart for open-greek/kindling" src="https://raw.githubusercontent.com/open-greek/kindling/star-history/star-history-light.svg" width="100%">
 </picture>
 
 The chart is regenerated daily by [a workflow](.github/workflows/star-history.yml) that queries the GitHub API and commits the rendered SVGs to the `star-history` branch. (Third-party chart services like star-history.com stopped working for READMEs when GitHub [restricted the stargazers API](https://github.blog/changelog/2026-06-30-upcoming-access-restrictions-to-public-api-endpoints-and-ui-views/) to repository collaborators in June 2026.)
 
 ## License
 
-MIT - © 2026 Francisco Riordan
+MIT - © 2026 Open Greek

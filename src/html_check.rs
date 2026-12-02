@@ -432,7 +432,7 @@ pub fn print_self_check_warnings(issues: &[String]) {
     }
     eprintln!(
         "These may indicate a kindling bug. Please report at \
-         https://github.com/ciscoriordan/kindling/issues"
+         https://github.com/open-greek/kindling/issues"
     );
     eprintln!("The MOBI will still be written; use --no-self-check to suppress these warnings.");
 }

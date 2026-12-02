@@ -1056,7 +1056,7 @@ fn local_tag_name(name: &[u8]) -> String {
 mod tests {
     //! Regression tests for OEB 1.x-style OPFs (PyGlossary, legacy kindlegen
     //! sources) and body-form `<idx:orth>` dictionary markup. Upstream issue:
-    //! https://github.com/ciscoriordan/kindling/issues/3.
+    //! https://github.com/open-greek/kindling/issues/3.
     use super::*;
     use std::fs;
 
