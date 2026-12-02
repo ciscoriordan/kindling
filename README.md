@@ -322,6 +322,8 @@ kindling-cli validate input.opf --strict    # exit 1 on any warning too
 
 Validation also runs automatically as a pre-flight step inside every `kindling build` invocation (including kindlegen-compat mode `kindling input.opf`). Any validation errors abort the build with exit code 1; warnings are printed but do not block the build. Pass `--no-validate` to `build` to skip the pre-flight entirely. Comic builds (`kindling comic`) do not run the validator because comics have different structural requirements that the book-oriented rules do not cover.
 
+For JPEGs, `R10.4.3` accepts zero padding after the `FF D9` end marker while still rejecting missing end markers and nonzero trailing data.
+
 Runs 116 pre-flight checks against the [Amazon Kindle Publishing Guidelines](http://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf) (version 2026.2). Most rules are ports of the corresponding w3c/epubcheck checks; the rest are KDP-specific rules kindling adds on top. A finding cites the KPG section and page where the Guidelines cover what the rule checks; a rule they do not cover, which is most of the epubcheck ports, cites no page and its message names the epubcheck check instead. Every citation was checked against the 2026.2 PDF. The groups below follow the section numbers of an older KPG edition:
 
 - **4 Cover image** (5 rules): internal cover must exist via Method 1 (`<item properties="cover-image"/>`, the unhyphenated `coverimage` is also accepted) or Method 2 (`<meta name="cover">`), file must exist on disk, shortest side >= 500 px, no duplicate HTML cover page in the spine (`R4.1.1`-`R4.2.4`)
