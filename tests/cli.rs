@@ -687,6 +687,48 @@ mod validate {
     }
 
     #[test]
+    fn validate_and_build_epub_with_zero_padded_jpeg() {
+        // Issue #83: a complete JPEG with trailing zeros must not abort a
+        // build with the default pre-flight validation enabled.
+        let (temp, staged_opf) = stage_fixture("clean_book", "clean_book.opf");
+        let fixture = fixture_dir("clean_book");
+        let opf = std::fs::read(fixture.join("clean_book.opf")).unwrap();
+        let content = std::fs::read(fixture.join("content.html")).unwrap();
+        let ncx = std::fs::read(fixture.join("toc.ncx")).unwrap();
+        let cover = std::fs::read(fixture.join("cover.jpg")).unwrap();
+        assert!(cover.ends_with(&[0xFF, 0xD9]));
+
+        for padding in 1..=3 {
+            let mut padded_cover = cover.clone();
+            padded_cover.resize(padded_cover.len() + padding, 0);
+            std::fs::write(temp.path().join("cover.jpg"), &padded_cover).unwrap();
+            let epub = temp.path().join(format!("padded-{padding}.epub"));
+            write_zip_fixture(
+                &epub,
+                &[
+                    ("mimetype", b"application/epub+zip"),
+                    (
+                        "META-INF/container.xml",
+                        br#"<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles><rootfile full-path="clean_book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>"#,
+                    ),
+                    ("clean_book.opf", &opf),
+                    ("content.html", &content),
+                    ("toc.ncx", &ncx),
+                    ("cover.jpg", &padded_cover),
+                ],
+            );
+
+            let out = run_validate(&[staged_opf.to_str().unwrap()]);
+            assert!(out.status.success(), "{}", dump(&out));
+            assert!(String::from_utf8_lossy(&out.stdout).contains("0 errors"));
+
+            let out = run_build(&[epub.to_str().unwrap()]);
+            assert!(out.status.success(), "{}", dump(&out));
+            assert!(epub.with_extension("azw3").exists());
+        }
+    }
+
+    #[test]
     fn epub_and_cbz_cannot_overwrite_files_outside_extraction() {
         let temp = TempDir::new("archive-path");
         let outside = temp.path().join("outside.jpg");

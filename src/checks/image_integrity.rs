@@ -189,8 +189,12 @@ fn sanity_check(format: ImageFormat, bytes: &[u8]) -> Option<&'static str> {
             if bytes.len() < 4 {
                 return Some("file is too short");
             }
-            let tail = &bytes[bytes.len() - 2..];
-            if tail != [0xFF, 0xD9] {
+            // Some ebook tools leave zero padding after the EOI marker.
+            let mut end = bytes.len();
+            while end > 0 && bytes[end - 1] == 0 {
+                end -= 1;
+            }
+            if !bytes[..end].ends_with(&[0xFF, 0xD9]) {
                 return Some("missing FF D9 EOI marker");
             }
             None
@@ -345,6 +349,32 @@ mod tests {
     }
 
     #[test]
+    fn sanity_check_jpeg_accepts_zero_padding_after_eoi() {
+        for padding in [1, 2, 3, 64] {
+            let mut bytes = minimal_jpeg();
+            bytes.resize(bytes.len() + padding, 0);
+            assert_eq!(
+                sanity_check(ImageFormat::Jpeg, &bytes),
+                None,
+                "EOI followed by {padding} zero bytes should be accepted"
+            );
+        }
+    }
+
+    #[test]
+    fn sanity_check_jpeg_rejects_nonzero_data_after_eoi() {
+        for tail in [&[0x01][..], &[0x00, 0x01, 0x00], &[0xFF, 0x00]] {
+            let mut bytes = minimal_jpeg();
+            bytes.extend_from_slice(tail);
+            assert_eq!(
+                sanity_check(ImageFormat::Jpeg, &bytes),
+                Some("missing FF D9 EOI marker"),
+                "nonzero trailing data must not be treated as padding: {tail:?}"
+            );
+        }
+    }
+
+    #[test]
     fn sanity_check_jpeg_missing_eoi_fires() {
         let mut bytes = minimal_jpeg();
         // Drop the trailing FF D9 so the EOI marker is gone.
@@ -352,6 +382,18 @@ mod tests {
         bytes.push(0x00);
         bytes.push(0x00);
         assert!(sanity_check(ImageFormat::Jpeg, &bytes).is_some());
+    }
+
+    #[test]
+    fn sanity_check_jpeg_incomplete_eoi_with_zero_padding_fires() {
+        let mut bytes = minimal_jpeg();
+        bytes.pop();
+        bytes.extend_from_slice(&[0x00; 3]);
+        assert_eq!(
+            sanity_check(ImageFormat::Jpeg, &bytes),
+            Some("missing FF D9 EOI marker")
+        );
+        assert!(sanity_check(ImageFormat::Jpeg, &[0x00; 4]).is_some());
     }
 
     // ---- sanity_check: PNG ----
